@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Re-Moda Sustentable</title>
+<style>
+:root{--verde:#145c35;--verde2:#dff3d9;--fondo:#f4fff2;--borde:#cfe8c8;--wa:#25D366;--danger:#b3261e}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fondo);color:#132f20}.wrap{max-width:1180px;margin:auto;padding:14px}header{background:linear-gradient(180deg,#eaf8e5,#fff);border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:20}.head{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:78px;height:78px;object-fit:contain;border-radius:16px}.brand h1{margin:0;color:var(--verde);font-size:28px}.brand p{margin:2px 0 0;font-weight:700;color:#457351}.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--verde);color:white;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}.btn.sec{background:white;color:var(--verde);border:1px solid var(--verde)}.btn.wa{background:var(--wa)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input,.toolbar select{padding:12px;border:1px solid var(--borde);border-radius:12px;flex:1;min-width:160px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.card{background:white;border:1px solid var(--borde);border-radius:18px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.06)}.photos{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#eef6ed;height:230px}.photos img{width:100%;height:230px;object-fit:cover;background:#eef6ed}.info{padding:13px}.row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}.pill{background:var(--verde2);color:var(--verde);font-weight:800;border-radius:999px;padding:5px 9px;font-size:12px}.info h3{margin:9px 0 6px;color:var(--verde);font-size:22px}.muted{color:#5c755f}.price{font-size:28px;font-weight:900;color:#0a3d25;margin:10px 0}.stock0{opacity:.55}.stock0 .add{background:#777}.drawer{position:fixed;right:-430px;top:0;width:min(430px,100%);height:100%;background:white;z-index:50;box-shadow:-8px 0 25px rgba(0,0,0,.18);transition:.25s;padding:16px;overflow:auto}.drawer.open{right:0}.cartItem{border-bottom:1px solid #e8eee6;padding:10px 0}.cartItem b{color:var(--verde)}.qty{display:flex;gap:8px;align-items:center;margin-top:8px}.qty button{border:1px solid var(--borde);background:white;border-radius:8px;padding:6px 10px;font-weight:800}.empty{text-align:center;padding:40px;color:#607569}.small{font-size:12px;color:#607569}@media(max-width:650px){.head{align-items:flex-start}.brand img{width:62px;height:62px}.brand h1{font-size:22px}.photos,.photos img{height:210px}.wrap{padding:10px}}
+</style>
+
+<style>
+:root{
+  --primary:#1B5E20;
+  --secondary:#2E7D32;
+  --bg:#F6F8F6;
+}
+
+body{
+  font-family: 'Poppins', Arial;
+  background: var(--bg);
+  margin:0;
+}
+
+header{
+  background:white;
+  padding:15px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+  position:sticky;
+  top:0;
+}
+
+.product-card{
+  background:white;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.product-card:hover{
+  transform:translateY(-5px);
+}
+
+.product-card img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+}
+
+.btn{
+  background:var(--primary);
+  color:white;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.btn:hover{
+  background:var(--secondary);
+}
+</style>
+
+<style>
+/* ULTRA PRO ADDONS */
+img{loading:lazy}
+.badge-new{position:absolute;top:10px;left:10px;background:#1B5E20;color:white;padding:5px 8px;border-radius:999px;font-size:11px;font-weight:800}
+.card{position:relative}
+.heart{position:absolute;top:10px;right:10px;cursor:pointer;font-size:18px;background:white;border-radius:50%;padding:6px}
+</style>
+
+<style>
+/* COMPARTIR + DETALLE RE-MODA */
+.btn.shareBtn{background:#ffffff;color:#145c35;border:1px solid #145c35;margin-top:8px}
+.btn.detailBtn{background:#eaf8e5;color:#145c35;border:1px solid #cfe8c8;margin-top:8px}
+.modalProducto{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9998;align-items:center;justify-content:center;padding:16px}
+.modalProducto.open{display:flex}
+.modalProductoBox{background:#fff;border-radius:18px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:16px}
+.modalProductoImgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modalProductoImgs img{width:100%;height:280px;object-fit:cover;border-radius:14px;background:#eef6ed}
+.modalProducto h2{color:#145c35;margin:12px 0 6px}
+.modalProducto .closeModal{float:right;border:0;background:#145c35;color:#fff;border-radius:10px;padding:8px 12px;font-weight:800}
+@media(max-width:650px){.modalProductoImgs{grid-template-columns:1fr}.modalProductoImgs img{height:260px}}
+</style>
+
+
+<style>
+.precio-original{
+ text-decoration:line-through;
+ color:#888;
+ font-size:14px;
+}
+.precio-descuento{
+ color:#145c35;
+ font-weight:bold;
+ font-size:22px;
+}
+.badge-descuento{
+ background:#d32f2f;
+ color:white;
+ padding:4px 8px;
+ border-radius:8px;
+ font-size:12px;
+}
+</style>
+
+<script>
+function obtenerDescuentoGlobal(){
+ return Number(localStorage.getItem('remoda_descuento')||0);
+}
+</script>
+</head>
+<body>
+<header><div class="wrap head"><div class="brand"><img src="logo.png" alt="Re-Moda Sustentable"><div><h1>Re-Moda Sustentable</h1><p>Tienda circular con carrito</p></div></div><div><a class="btn sec" href="admin.html">Administrador</a> <button class="btn" onclick="toggleCart()">Carrito <span id="cartCount">0</span></button></div></div></header>
+<main class="wrap"><div class="toolbar"><input id="buscar" placeholder="Buscar por nombre, marca, talla o ID" oninput="render()"><select id="filtroTalla" onchange="render()"><option value="">Todas las tallas</option></select><button class="btn sec" onclick="cargarProductos()">Actualizar</button></div><section id="productos" class="grid"></section></main>
+<aside id="cart" class="drawer">
+<div class="row">
+<h2>Carrito</h2><button class="btn sec" onclick="toggleCart()">Cerrar</button></div><div id="cartItems"></div><h3>Total: <span id="cartTotal">$0</span></h3><label>Nombre cliente<input id="cliente" style="width:100%;padding:12px;border:1px solid var(--borde);border-radius:12px"></label><br><br><button class="btn wa" style="width:100%" onclick="enviarWhatsApp()">Enviar pedido por WhatsApp</button><p class="small">El pedido se registra en Google Sheets y descuenta stock automáticamente.</p></aside>
+<script>
+const API_URL='https://script.google.com/macros/s/AKfycbx8vQ993oFXcuf4hgkoP0cWvagiMMJgLa_XFPhJrEjHIGaQkeDsyZ6uMT23zbcHvExP/exec';
+const WHATSAPP_TIENDA='56928117329';
+let productos=[],carrito=[],descuentoGlobal=0,statsData={likesByProduct:{},sharesByProduct:{}};const money=n=>'$'+Number(n||0).toLocaleString('es-CL');const qs=id=>document.getElementById(id);
+
+function setDescuentoLocal(v){
+  descuentoGlobal=Number(v||0);
+  try{localStorage.setItem('remoda_descuento', String(descuentoGlobal));}catch(e){}
+}
+async function actualizarDescuentoDesdeServidor(){
+  try{
+    const r=await fetch(API_URL+'?action=getDiscount&t='+Date.now());
+    const d=await r.json();
+    if(d && d.descuento !== undefined) setDescuentoLocal(d.descuento);
+  }catch(e){
+    try{descuentoGlobal=Number(localStorage.getItem('remoda_descuento')||descuentoGlobal||0);}catch(err){}
+  }
+}
+
+function precioFinalProducto(precio){
+  const p=Number(precio||0);
+  const d=Number(descuentoGlobal||0);
+  return d>0 ? Math.round(p-(p*d/100)) : p;
+}
+function precioConDescuento(precio){
+  return precioFinalProducto(precio);
+}
+function htmlPrecio(precio){
+  const d=Number(descuentoGlobal||0);
+  const original=Number(precio||0);
+  const final=precioFinalProducto(original);
+  if(d>0){
+    return `<span class="precio-original">${money(original)}</span><span class="precio-descuento">${money(final)}</span><span class="badge-descuento">${d}% OFF</span>`;
+  }
+  return money(original);
+}
+
+function descuentoProducto(p){
+  const dp=Number(p && p.descuento ? p.descuento : 0);
+  const dg=Number(descuentoGlobal||0);
+  return dp>0 ? dp : dg;
+}
+function precioFinalProductoObj(p){
+  const original=Number(p.precio||0);
+  const d=descuentoProducto(p);
+  return d>0 ? Math.round(original-(original*d/100)) : original;
+}
+function htmlPrecioProducto(p){
+  const d=descuentoProducto(p);
+  const original=Number(p.precio||0);
+  const final=precioFinalProductoObj(p);
+  if(d>0){
+    return `<span class="precio-original">${money(original)}</span><span class="precio-descuento">${money(final)}</span><span class="badge-descuento">${d}% OFF</span>`;
+  }
+  return money(original);
+}
+function safeId(id){return String(id||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;')}
+async function cargarStatsPublicas(){
+  try{
+    const r=await fetch(API_URL+'?action=stats&t='+Date.now());
+    const d=await r.json();
+    statsData=d||{likesByProduct:{},sharesByProduct:{}};
+    if(d && d.descuento !== undefined) setDescuentoLocal(d.descuento);
+  }catch(e){statsData={likesByProduct:{},sharesByProduct:{}};}
+}
+function likesProducto(id){return Number((statsData.likesByProduct||{})[String(id)]||0)}
+function sharesProducto(id){return Number((statsData.sharesByProduct||{})[String(id)]||0)}
+
+function imgFallback(e){e.target.src='logo.png'}
+async function api(action,data={}){
+try{
+  if(action==='listProducts'){
+    const r=await fetch(API_URL+'?action=listProducts&t='+Date.now());
+    return await r.json();
+  }
+  const r=await fetch(API_URL+'?t='+Date.now(),{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action,...data})
+  });
+  return await r.json();
+}catch(e){throw e}
+}
+async function cargarProductos(){
+qs('productos').innerHTML='<div class="empty">Cargando prendas...</div>';
+try{
+  try{descuentoGlobal=Number(localStorage.getItem('remoda_descuento')||0);}catch(e){}
+  const r=await api('listProducts');
+  productos=r.productos||[];
+  if(r.descuento !== undefined) setDescuentoLocal(r.descuento);
+  await actualizarDescuentoDesdeServidor();
+  await cargarStatsPublicas();
+  cargarTallas();
+  render();
+}catch(e){qs('productos').innerHTML='<div class="empty">No se pudo cargar. Revisa la URL de Apps Script.</div>'}}
+function cargarTallas(){const tallas=[...new Set(productos.map(p=>p.talla).filter(Boolean))];qs('filtroTalla').innerHTML='<option value="">Todas las tallas</option>'+tallas.map(t=>`<option>${t}</option>`).join('')}
+function render(){
+const q=qs('buscar').value.toLowerCase(),t=qs('filtroTalla').value;
+productos.sort((a,b)=> new Date(b.actualizado) - new Date(a.actualizado));
+let arr=productos.filter(p=>(!t||p.talla==t)&&[p.id,p.nombre,p.marca,p.talla].join(' ').toLowerCase().includes(q));
+if(!arr.length){qs('productos').innerHTML='<div class="empty">No hay prendas disponibles.</div>';return}
+qs('productos').innerHTML=arr.map(p=>`
+<article class="card ${(Number(p.stock)<=0||p.estado=='Vendido')?'stock0':''}">
+<div class="photos">
+<img src="${p.foto1||'logo.png'}" onclick="openImg(this.src)" onerror="imgFallback(event)">
+<img src="${p.foto2||p.foto1||'logo.png'}" onclick="openImg(this.src)" onerror="imgFallback(event)">
+</div>
+<button class="heart" type="button" onclick="darLikePrenda('${safeId(p.id)}')">❤ <span id="like-${safeId(p.id)}">${likesProducto(p.id)}</span></button>
+<div class="info">
+<div class="row"><span class="pill">ID: ${p.id||''}</span><span class="pill">${p.estado||'Disponible'}</span></div>
+<h3>${p.nombre||''}</h3>
+<div class="muted">Marca: ${p.marca||'-'} · Talla: ${p.talla||'-'}</div>
+<div class="price">${htmlPrecioProducto(p)}</div>
+<div class="muted">Stock: ${p.stock||0}</div>
+<div class="muted">📲 Compartido: ${sharesProducto(p.id)}</div>
+<br>
+<button class="btn add" onclick='addCart(${JSON.stringify(p).replace(/'/g,"&#39;")})' ${(Number(p.stock)<=0||p.estado=='Vendido')?'disabled':''}>Agregar al carrito</button>
+<button class="btn detailBtn" onclick="abrirDetallePrenda('${safeId(p.id)}')">Detalle</button>
+<button class="btn shareBtn" onclick="compartirPrendaWhatsApp(this)" data-id="${p.id}">Compartir por WhatsApp</button>
+</div>
+</article>
+`).join('')
+}
+function addCart(p){
+  let stock=Number(p.stock||0);
+  let precioOriginal=Number(p.precio||0);
+  let d=descuentoProducto(p);
+  let item={...p,precioOriginal:precioOriginal,precio:precioFinalProductoObj(p),descuentoAplicado:d};
+  let ex=carrito.find(i=>i.id==item.id), actual=ex?ex.cantidad:0;
+  if(actual>=stock)return alert('No hay más stock disponible');
+  if(ex){ex.cantidad++; ex.precio=item.precio; ex.descuentoAplicado=item.descuentoAplicado; ex.precioOriginal=item.precioOriginal;}
+  else carrito.push({...item,cantidad:1});
+  renderCart();
+}
+function changeQty(idx,delta){let item=carrito[idx],prod=productos.find(p=>p.id==item.id)||item,n=item.cantidad+delta;if(n<=0)carrito.splice(idx,1);else if(n>Number(prod.stock||0))alert('No hay más stock disponible');else item.cantidad=n;renderCart()}
+function renderCart(){qs('cartCount').textContent=carrito.reduce((a,b)=>a+b.cantidad,0);qs('cartItems').innerHTML=carrito.length?carrito.map((i,idx)=>`<div class="cartItem"><b>ID: ${i.id} - ${i.nombre}</b><br>Marca: ${i.marca} · Talla: ${i.talla}<br>${money(i.precio)} x ${i.cantidad} = <b>${money(i.precio*i.cantidad)}</b><div class="qty"><button onclick="changeQty(${idx},-1)">−</button><span>${i.cantidad}</span><button onclick="changeQty(${idx},1)">+</button><button onclick="carrito.splice(${idx},1);renderCart()">Quitar</button></div></div>`).join(''):'<p class="empty">Carrito vacío</p>';qs('cartTotal').textContent=money(carrito.reduce((a,b)=>a+(Number(b.precio)*b.cantidad),0))}
+function toggleCart(){qs('cart').classList.toggle('open');renderCart()}
+async function enviarWhatsApp(){compartirCarritoWhatsApp()}
+cargarProductos();
+</script>
+
+<script>
+let productosData = productosData || [];
+productosData.sort((a,b)=> new Date(b.actualizado) - new Date(a.actualizado));
+</script>
+
+<div id="imgModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);justify-content:center;align-items:center;z-index:9999;">
+<img id="imgModalContent" style="max-width:90%;max-height:90%;border-radius:12px;">
+</div>
+<script>
+function openImg(src){
+document.getElementById('imgModal').style.display='flex';
+document.getElementById('imgModalContent').src=src;
+}
+document.addEventListener('click',function(e){
+if(e.target.id==='imgModal') document.getElementById('imgModal').style.display='none';
+});
+</script>
+
+<script>
+let favs = JSON.parse(localStorage.getItem('favs')||'[]');
+
+function toggleFav(id){
+  if(favs.includes(id)) favs=favs.filter(x=>x!==id);
+  else favs.push(id);
+  localStorage.setItem('favs',JSON.stringify(favs));
+  render();
+}
+
+function isNew(dateStr){
+  if(!dateStr) return false;
+  let d = new Date(dateStr);
+  let now = new Date();
+  return (now - d) < (1000*60*60*24*3); // 3 days
+}
+</script>
+
+
+
+<script>
+async function trackProductMetric(action,id){
+  try{
+    await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:action,id:id})});
+  }catch(e){}
+}
+function productoActualPorId(id){
+  return (window.productos || productos || []).find(p=>String(p.id)===String(id)) || null;
+}
+function textoCompartirPrenda(p){
+  const linkTienda = window.location.href.split('#')[0];
+  return '🟢 RE-MODA\n\n' +
+    'Mira esta prenda:\n' +
+    'Código: ' + (p.id || '') + '\n' +
+    'Nombre: ' + (p.nombre || '') + '\n' +
+    'Marca: ' + (p.marca || '-') + '\n' +
+    'Talla: ' + (p.talla || '-') + '\n' +
+    'Precio: ' + (descuentoGlobal>0 ? money(precioConDescuento(p.precio)) + ' ('+descuentoGlobal+'% OFF, antes '+money(p.precio)+')' : money(p.precio)) + '\n' +
+    'Stock: ' + (p.stock || 0) + '\n' +
+    'Estado: ' + (p.estado || 'Disponible') + '\n' +
+    (p.descripcion ? '\nDetalle: ' + p.descripcion + '\n' : '') +
+    (p.foto1 ? '\nFoto 1: ' + p.foto1 : '') +
+    (p.foto2 ? '\nFoto 2: ' + p.foto2 : '') +
+    '\n\nVer tienda: ' + linkTienda;
+}
+async function compartirPrendaCompleta(id){
+  const p = productoActualPorId(id);
+  if(!p) return alert('No se encontró la prenda');
+  await trackProductMetric('trackShare', p.id);
+  window.open('https://wa.me/?text=' + encodeURIComponent(textoCompartirPrenda(p)),'_blank');
+}
+function abrirDetallePrenda(id){
+  const p = productoActualPorId(id);
+  if(!p) return;
+  const modal = document.getElementById('modalProducto');
+  const box = document.getElementById('modalProductoBody');
+  box.innerHTML = '<button class="closeModal" onclick="cerrarDetallePrenda()">Cerrar</button>' +
+    '<div class="modalProductoImgs">' +
+    '<img src="' + (p.foto1 || 'logo.png') + '" onclick="openImg(this.src)" onerror="imgFallback(event)">' +
+    '<img src="' + (p.foto2 || p.foto1 || 'logo.png') + '" onclick="openImg(this.src)" onerror="imgFallback(event)">' +
+    '</div>' +
+    '<h2>' + (p.nombre || '') + '</h2>' +
+    '<p><b>Código:</b> ' + (p.id || '') + '</p>' +
+    '<p><b>Marca:</b> ' + (p.marca || '-') + '</p>' +
+    '<p><b>Talla:</b> ' + (p.talla || '-') + '</p>' +
+    '<p><b>Precio:</b> ' + money(p.precio) + '</p>' +
+    '<p><b>Stock:</b> ' + (p.stock || 0) + '</p>' +
+    '<p><b>Estado:</b> ' + (p.estado || 'Disponible') + '</p>' +
+    (p.descripcion ? '<p><b>Detalle:</b> ' + p.descripcion + '</p>' : '') +
+    '<button class="btn wa" onclick="compartirPrendaCompleta(\'' + String(p.id).replace(/'/g,'') + '\')">Compartir por WhatsApp</button>';
+  modal.classList.add('open');
+}
+function cerrarDetallePrenda(){ document.getElementById('modalProducto').classList.remove('open'); }
+</script>
+<div id="modalProducto" class="modalProducto" onclick="if(event.target.id==='modalProducto') cerrarDetallePrenda()">
+  <div id="modalProductoBody" class="modalProductoBox"></div>
+</div>
+
+
+
+
+
+
+
+
+<script>
+/* RE-MODA FINAL: WHATSAPP + DESCUENTO OK */
+async function trackProductMetric(action,id){
+  try{
+    await fetch(API_URL+'?t='+Date.now(),{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({action:action,id:id})
+    });
+  }catch(e){}
+}
+async function darLikePrenda(id){
+  await trackProductMetric('trackLike', id);
+  if(!statsData.likesByProduct) statsData.likesByProduct={};
+  statsData.likesByProduct[String(id)] = Number(statsData.likesByProduct[String(id)]||0)+1;
+  const el=document.getElementById('like-'+id);
+  if(el) el.textContent=statsData.likesByProduct[String(id)];
+}
+function buscarProductoPorId(id){
+  return (productos||[]).find(p=>String(p.id)===String(id));
+}
+function precioTextoProducto(p){
+  const d=Number(descuentoGlobal||0);
+  const original=Number(p.precio||0);
+  const final=precioFinalProducto(original);
+  if(d>0) return money(final)+' ('+d+'% OFF, antes '+money(original)+')';
+  return money(original);
+}
+async function compartirPrendaWhatsApp(btn){
+  const id = btn && btn.dataset ? btn.dataset.id : btn;
+  const p = buscarProductoPorId(id);
+  if(!p){ alert('No se encontró la prenda. Recarga la página e intenta nuevamente.'); return; }
+  await trackProductMetric('trackShare', p.id);
+  const mensaje =
+`🟢 RE-MODA
+
+Mira esta prenda:
+
+Código: ${p.id||''}
+Nombre: ${p.nombre||''}
+Marca: ${p.marca||'-'}
+Talla: ${p.talla||'-'}
+Precio: ${precioTextoProducto(p)}
+Stock: ${p.stock||0}
+Estado: ${p.estado||'Disponible'}${p.descripcion ? '\nDetalle: '+p.descripcion : ''}
+${p.foto1 ? '\nFoto 1: '+p.foto1 : ''}${p.foto2 ? '\nFoto 2: '+p.foto2 : ''}
+
+Ver tienda: ${window.location.href.split('#')[0]}`;
+  window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(mensaje),'_blank');
+}
+function compartirPrendaCompleta(id){
+  return compartirPrendaWhatsApp(id);
+}
+function abrirDetallePrenda(id){
+  const p=buscarProductoPorId(id);
+  if(!p) return;
+  const modal=document.getElementById('modalProducto');
+  const box=document.getElementById('modalProductoBody');
+  if(!modal||!box) return;
+  box.innerHTML=
+    '<button class="closeModal" onclick="cerrarDetallePrenda()">Cerrar</button>'+
+    '<div class="modalProductoImgs">'+
+    '<img src="'+(p.foto1||'logo.png')+'" onclick="openImg(this.src)" onerror="imgFallback(event)">'+
+    '<img src="'+(p.foto2||p.foto1||'logo.png')+'" onclick="openImg(this.src)" onerror="imgFallback(event)">'+
+    '</div>'+
+    '<h2>'+(p.nombre||'')+'</h2>'+
+    '<p><b>Código:</b> '+(p.id||'')+'</p>'+
+    '<p><b>Marca:</b> '+(p.marca||'-')+'</p>'+
+    '<p><b>Talla:</b> '+(p.talla||'-')+'</p>'+
+    '<p><b>Precio:</b> '+precioTextoProducto(p)+'</p>'+
+    '<p><b>Stock:</b> '+(p.stock||0)+'</p>'+
+    '<p><b>Estado:</b> '+(p.estado||'Disponible')+'</p>'+
+    (p.descripcion ? '<p><b>Detalle:</b> '+p.descripcion+'</p>' : '')+
+    '<button class="btn wa" onclick="compartirPrendaCompleta(\\''+String(p.id).replace(/'/g,'')+'\\')">Compartir por WhatsApp</button>';
+  modal.classList.add('open');
+}
+function compartirCarritoWhatsApp(){
+  if(!carrito || !carrito.length){ alert('Agrega prendas al carrito'); return; }
+  let cliente='Sin nombre';
+  try{cliente=document.getElementById('cliente')?.value || 'Sin nombre';}catch(e){}
+  let total=carrito.reduce((a,b)=>a+(Number(b.precio||0)*Number(b.cantidad||1)),0);
+  let msg=`Hola, quiero comprar en Re-Moda Sustentable.\nCliente: ${cliente}\n\n`;
+  carrito.forEach((i,n)=>{
+    msg+=`${n+1}) ID: ${i.id}\nNombre: ${i.nombre}\nMarca: ${i.marca}\nTalla: ${i.talla}\nPrecio: ${money(i.precio)}\nCantidad: ${i.cantidad}\nSubtotal: ${money(i.precio*i.cantidad)}\nFoto 1: ${i.foto1||''}\nFoto 2: ${i.foto2||''}\n\n`;
+  });
+  msg+=`TOTAL: ${money(total)}`;
+  window.open('https://api.whatsapp.com/send?phone='+WHATSAPP_TIENDA+'&text='+encodeURIComponent(msg),'_blank');
+}
+async function enviarWhatsApp(){ compartirCarritoWhatsApp(); }
+</script>
+
+
+<script>
+/* RE-MODA FINAL: CORAZONES Y DESCUENTO POR PRENDA */
+async function darLikePrenda(id){
+  id=String(id||'');
+  try{
+    await fetch(API_URL+'?action=trackLike&id='+encodeURIComponent(id)+'&t='+Date.now());
+  }catch(e){}
+  if(!statsData.likesByProduct) statsData.likesByProduct={};
+  statsData.likesByProduct[id]=Number(statsData.likesByProduct[id]||0)+1;
+  const el=document.getElementById('like-'+id);
+  if(el) el.textContent=statsData.likesByProduct[id];
+}
+function precioTextoProducto(p){
+  const d=descuentoProducto(p);
+  const original=Number(p.precio||0);
+  const final=precioFinalProductoObj(p);
+  if(d>0) return money(final)+' ('+d+'% OFF, antes '+money(original)+')';
+  return money(original);
+}
+async function compartirPrendaWhatsApp(btn){
+  const id = btn && btn.dataset ? btn.dataset.id : btn;
+  const p = (productos||[]).find(x=>String(x.id)===String(id));
+  if(!p){ alert('No se encontró la prenda. Recarga la página e intenta nuevamente.'); return; }
+  try{ await fetch(API_URL+'?action=trackShare&id='+encodeURIComponent(p.id)+'&t='+Date.now()); }catch(e){}
+  const mensaje =
+`🟢 RE-MODA
+
+Mira esta prenda:
+
+Código: ${p.id||''}
+Nombre: ${p.nombre||''}
+Marca: ${p.marca||'-'}
+Talla: ${p.talla||'-'}
+Precio: ${precioTextoProducto(p)}
+Stock: ${p.stock||0}
+Estado: ${p.estado||'Disponible'}${p.descripcion ? '\nDetalle: '+p.descripcion : ''}
+${p.foto1 ? '\nFoto 1: '+p.foto1 : ''}${p.foto2 ? '\nFoto 2: '+p.foto2 : ''}
+
+Ver tienda: ${window.location.href.split('#')[0]}`;
+  window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(mensaje),'_blank');
+}
+function compartirPrendaCompleta(id){return compartirPrendaWhatsApp(id)}
+</script>
+
+
+<script>
+/* RE-MODA FIX CARRITO WHATSAPP */
+const REMODA_WHATSAPP_PEDIDOS = '56928117329';
+
+function remodaMoney(n){
+  try { return money(n); } catch(e){ return '$' + Number(n||0).toLocaleString('es-CL'); }
+}
+
+function remodaTextoPrecioCarrito(item){
+  const precio = Number(item.precio || 0);
+  const original = Number(item.precioOriginal || item.precio || 0);
+  const desc = Number(item.descuentoAplicado || 0);
+  if(desc > 0 && original > precio){
+    return remodaMoney(precio) + ' (' + desc + '% OFF, antes ' + remodaMoney(original) + ')';
+  }
+  return remodaMoney(precio);
+}
+
+async function enviarWhatsApp(){
+  if(typeof carrito === 'undefined' || !carrito.length){
+    alert('Agrega prendas al carrito antes de enviar por WhatsApp.');
+    return;
+  }
+
+  let cliente = 'Sin nombre';
+  const inputCliente = document.getElementById('cliente');
+  if(inputCliente && inputCliente.value.trim()) cliente = inputCliente.value.trim();
+
+  const total = carrito.reduce((acc,item)=>acc + (Number(item.precio||0) * Number(item.cantidad||1)), 0);
+
+  let msg = `🟢 RE-MODA - NUEVO PEDIDO\nCliente: ${cliente}\n\n`;
+  carrito.forEach((item,idx)=>{
+    const cantidad = Number(item.cantidad || 1);
+    const subtotal = Number(item.precio||0) * cantidad;
+    msg += `${idx+1}) Código: ${item.id || ''}\n`;
+    msg += `Prenda: ${item.nombre || ''}\n`;
+    msg += `Marca: ${item.marca || '-'}\n`;
+    msg += `Talla: ${item.talla || '-'}\n`;
+    msg += `Precio: ${remodaTextoPrecioCarrito(item)}\n`;
+    msg += `Cantidad: ${cantidad}\n`;
+    msg += `Subtotal: ${remodaMoney(subtotal)}\n`;
+    if(item.foto1) msg += `Foto 1: ${item.foto1}\n`;
+    if(item.foto2) msg += `Foto 2: ${item.foto2}\n`;
+    msg += `\n`;
+  });
+  msg += `TOTAL: ${remodaMoney(total)}\n\n`;
+  msg += `Enviado desde la tienda Re-Moda`;
+
+  // Guarda pedido y descuenta stock si Apps Script responde. Si falla, igual abre WhatsApp.
+  try{
+    if(typeof api === 'function'){
+      await api('saveOrder',{cliente:cliente,items:carrito,total:total,descontarStock:true});
+    }else{
+      await fetch(API_URL+'?t='+Date.now(),{
+        method:'POST',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'saveOrder',cliente:cliente,items:carrito,total:total,descontarStock:true})
+      });
+    }
+  }catch(e){}
+
+  const url = 'https://api.whatsapp.com/send?phone=' + REMODA_WHATSAPP_PEDIDOS + '&text=' + encodeURIComponent(msg);
+  window.open(url, '_blank', 'noopener,noreferrer');
+
+  try{
+    carrito = [];
+    if(typeof renderCart === 'function') renderCart();
+    if(typeof cargarProductos === 'function') setTimeout(cargarProductos, 800);
+  }catch(e){}
+}
+</script>
+
+
+<script>
+/* RE-MODA FIX FINAL ERROR CARRITO */
+async function enviarWhatsApp(){
+  if(typeof carrito === 'undefined' || !Array.isArray(carrito) || carrito.length === 0){
+    alert('Agrega prendas al carrito antes de enviar por WhatsApp.');
+    return;
+  }
+
+  const telefono = '56928117329';
+  let cliente = 'Sin nombre';
+  const inputCliente = document.getElementById('cliente');
+  if(inputCliente && inputCliente.value.trim()) cliente = inputCliente.value.trim();
+
+  const total = carrito.reduce((acc,item)=>acc + (Number(item.precio||0) * Number(item.cantidad||1)), 0);
+
+  let msg = `🟢 RE-MODA - NUEVO PEDIDO\nCliente: ${cliente}\n\n`;
+
+  carrito.forEach((item,idx)=>{
+    const cantidad = Number(item.cantidad || 1);
+    const subtotal = Number(item.precio||0) * cantidad;
+
+    msg += `${idx+1}) Código: ${item.id || ''}\n`;
+    msg += `Prenda: ${item.nombre || ''}\n`;
+    msg += `Marca: ${item.marca || '-'}\n`;
+    msg += `Talla: ${item.talla || '-'}\n`;
+    msg += `Precio: ${money(item.precio)}\n`;
+    msg += `Cantidad: ${cantidad}\n`;
+    msg += `Subtotal: ${money(subtotal)}\n`;
+    if(item.foto1) msg += `Foto 1: ${item.foto1}\n`;
+    if(item.foto2) msg += `Foto 2: ${item.foto2}\n`;
+    msg += `\n`;
+  });
+
+  msg += `TOTAL: ${money(total)}\n\nEnviado desde la tienda Re-Moda`;
+
+  try{
+    await api('saveOrder',{cliente:cliente,items:carrito,total:total,descontarStock:true});
+  }catch(e){}
+
+  window.open('https://api.whatsapp.com/send?phone='+telefono+'&text='+encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+
+  carrito = [];
+  if(typeof renderCart === 'function') renderCart();
+  if(typeof cargarProductos === 'function') setTimeout(cargarProductos, 800);
+}
+</script>
+
+</body>
+</html>
